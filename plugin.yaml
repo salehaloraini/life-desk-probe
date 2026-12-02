@@ -1,5 +1,5 @@
 name: life-desk-probe
-version: "0.1.0"
+version: "0.1.1"
 description: Life Desk approval-gate probe (fake send only) for testing a Hermes instance
 author: Life Desk
 requires_env:

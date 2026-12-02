@@ -27,7 +27,7 @@ from .gate_core import HASH_PREFIX_LEN, GateStore
 
 logger = logging.getLogger("life_desk_probe")
 
-PROBE_VERSION = "0.1.0"
+PROBE_VERSION = "0.1.1"
 CALLBACK_PREFIX = "ld:"
 
 # Tools the model may call. Everything else is blocked (default deny).
@@ -39,6 +39,12 @@ ALLOWED_TOOLS = frozenset({
     "session_search",
     "skill_view",
     "skills_list",
+    # Tool Search bridge (active on Hermes Cloud). Safe: Hermes unwraps tool_call and runs
+    # this same hook on the REAL tool name (tools/calls.py, v0.23.6), so a wrapped
+    # "terminal" is still blocked. tool_search / tool_describe only read the catalog.
+    "tool_search",
+    "tool_describe",
+    "tool_call",
 })
 
 _STATE: dict = {
